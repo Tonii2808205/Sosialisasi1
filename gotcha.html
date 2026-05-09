@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8"/>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>⚠️ KAMU KENA QUISHING!</title>
+  <link href="https://fonts.googleapis.com/css2?family=Syne:wght@700;800&family=Plus+Jakarta+Sans:wght@400;500;600&display=swap" rel="stylesheet"/>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --red: #ef4444;
+      --red-dark: #b91c1c;
+      --orange: #f97316;
+      --yellow: #fbbf24;
+      --bg: #0f0f0f;
+      --card: #1a1a1a;
+      --border: #2a2a2a;
+      --text: #f5f5f5;
+      --muted: #a3a3a3;
+      --green: #22c55e;
+      --blue: #3b82f6;
+    }
+
+    body {
+      font-family: 'Plus Jakarta Sans', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: flex-start;
+      padding: 0 16px 60px;
+      overflow-x: hidden;
+    }
+
+    /* SIREN TOP */
+    .siren-bar {
+      width: 100vw;
+      background: repeating-linear-gradient(
+        90deg,
+        var(--red) 0px, var(--red) 40px,
+        var(--yellow) 40px, var(--yellow) 80px
+      );
+      height: 8px;
+      animation: strobe 0.5s linear infinite;
+    }
+    @keyframes strobe {
+      0%, 100% { opacity: 1; }
+      50% { opacity: 0.6; }
+    }
+
+    /* HERO */
+    .hero {
+      text-align: center;
+      padding: 40px 16px 24px;
+      max-width: 480px;
+      width: 100%;
+    }
+
+    .emoji-big {
+      font-size: 5rem;
+      display: block;
+      animation: bounce 0.6s ease infinite alternate;
+      margin-bottom: 16px;
+    }
+    @keyframes bounce {
+      from { transform: translateY(0) rotate(-5deg); }
+      to { transform: translateY(-12px) rotate(5deg); }
+    }
+
+    .hero h1 {
+      font-family: 'Syne', sans-serif;
+      font-size: 2.2rem;
+      font-weight: 800;
+      line-height: 1.1;
+      background: linear-gradient(135deg, var(--red), var(--orange), var(--yellow));
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      background-clip: text;
+      margin-bottom: 12px;
+    }
+
+    .hero p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      line-height: 1.6;
+    }
+    .hero p strong { color: var(--text); }
+
+    /* DIVIDER */
+    .divider {
+      width: 100%;
+      max-width: 480px;
+      height: 1px;
+      background: var(--border);
+      margin: 8px 0 24px;
+    }
+
+    /* STAT CARD */
+    .stat-card {
+      background: linear-gradient(135deg, #1e0000, #2d0a0a);
+      border: 1px solid #5a1e1e;
+      border-radius: 12px;
+      padding: 20px;
+      text-align: center;
+      max-width: 480px;
+      width: 100%;
+      margin-bottom: 24px;
+    }
+    .stat-card .label {
+      font-size: 0.72rem;
+      text-transform: uppercase;
+      letter-spacing: 0.1em;
+      color: var(--red);
+      font-weight: 600;
+      margin-bottom: 6px;
+    }
+    .stat-card .number {
+      font-family: 'Syne', sans-serif;
+      font-size: 3rem;
+      font-weight: 800;
+      color: var(--red);
+    }
+    .stat-card .desc {
+      font-size: 0.8rem;
+      color: var(--muted);
+      margin-top: 4px;
+    }
+
+    /* WHAT HAPPENED */
+    .section {
+      max-width: 480px;
+      width: 100%;
+      margin-bottom: 20px;
+    }
+    .section-title {
+      font-family: 'Syne', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      margin-bottom: 12px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .timeline {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+    .timeline-item {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding-bottom: 16px;
+      position: relative;
+    }
+    .timeline-item:not(:last-child)::before {
+      content: '';
+      position: absolute;
+      left: 17px;
+      top: 36px;
+      bottom: 0;
+      width: 2px;
+      background: var(--border);
+    }
+    .timeline-dot {
+      width: 36px; height: 36px;
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 1rem;
+      flex-shrink: 0;
+      position: relative;
+      z-index: 1;
+    }
+    .dot-red { background: #3d0808; border: 2px solid var(--red); }
+    .dot-orange { background: #3d1a00; border: 2px solid var(--orange); }
+    .dot-yellow { background: #3d2e00; border: 2px solid var(--yellow); }
+    .dot-green { background: #052e16; border: 2px solid var(--green); }
+
+    .timeline-content h4 {
+      font-size: 0.85rem;
+      font-weight: 600;
+      margin-bottom: 3px;
+    }
+    .timeline-content p {
+      font-size: 0.78rem;
+      color: var(--muted);
+      line-height: 1.5;
+    }
+
+    /* TIPS */
+    .tips-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+    .tip-item {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px;
+      display: flex;
+      gap: 12px;
+      align-items: flex-start;
+    }
+    .tip-icon {
+      font-size: 1.3rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+    .tip-item h4 { font-size: 0.83rem; font-weight: 600; margin-bottom: 3px; }
+    .tip-item p { font-size: 0.75rem; color: var(--muted); line-height: 1.5; }
+
+    /* CTA */
+    .cta-card {
+      max-width: 480px;
+      width: 100%;
+      background: linear-gradient(135deg, #0a1a3d, #0d2461);
+      border: 1px solid #1a3fa8;
+      border-radius: 12px;
+      padding: 24px 20px;
+      text-align: center;
+      margin-bottom: 20px;
+    }
+    .cta-card h3 {
+      font-family: 'Syne', sans-serif;
+      font-size: 1.1rem;
+      font-weight: 700;
+      margin-bottom: 8px;
+      color: var(--text);
+    }
+    .cta-card p {
+      font-size: 0.8rem;
+      color: #93c5fd;
+      margin-bottom: 16px;
+      line-height: 1.5;
+    }
+    .btn-share {
+      display: inline-block;
+      background: var(--blue);
+      color: white;
+      padding: 11px 28px;
+      border-radius: 8px;
+      font-weight: 700;
+      font-size: 0.85rem;
+      cursor: pointer;
+      border: none;
+      font-family: inherit;
+      transition: opacity 0.2s;
+    }
+    .btn-share:hover { opacity: 0.85; }
+
+    /* BADGE */
+    .badge-safe {
+      max-width: 480px;
+      width: 100%;
+      background: #052e16;
+      border: 1px solid #16a34a;
+      border-radius: 10px;
+      padding: 14px 18px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 0.8rem;
+      color: #86efac;
+    }
+    .badge-safe .icon { font-size: 1.5rem; flex-shrink: 0; }
+
+    /* BOTTOM TAG */
+    .bottom-tag {
+      margin-top: 32px;
+      font-size: 0.68rem;
+      color: #404040;
+      text-align: center;
+    }
+  </style>
+</head>
+<body>
+
+  <div class="siren-bar"></div>
+
+  <div class="hero">
+    <span class="emoji-big">😱</span>
+    <h1>KAMU BARU SAJA<br/>KENA QUISHING!</h1>
+    <p>
+      Tenang — ini hanya <strong>simulasi edukasi</strong>.<br/>
+      Tidak ada data yang benar-benar dicuri. Tapi di dunia nyata? Ceritanya beda.
+    </p>
+  </div>
+
+  <div class="divider"></div>
+
+  <div class="stat-card">
+    <div class="label">⚡ Fakta Mengejutkan</div>
+    <div class="number">3 detik</div>
+    <div class="desc">Rata-rata waktu yang dibutuhkan korban untuk memasukkan<br/>kredensial di halaman phishing palsu</div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🔍 Apa yang Baru Terjadi?</div>
+    <div class="timeline">
+      <div class="timeline-item">
+        <div class="timeline-dot dot-red">📷</div>
+        <div class="timeline-content">
+          <h4>Kamu scan QR Code</h4>
+          <p>QR code bisa disisipkan di mana saja — poster, email, meja kantor, bahkan stiker di atas QR code asli.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-orange">🌐</div>
+        <div class="timeline-content">
+          <h4>Diarahkan ke situs palsu</h4>
+          <p>Tampilan identik dengan situs resmi. Logo, warna, teks — semua dibuat semirip mungkin untuk menipu matamu.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-yellow">⌨️</div>
+        <div class="timeline-content">
+          <h4>Kamu hampir memasukkan data</h4>
+          <p>Username, password, NIP — semua akan tersimpan langsung di server penyerang. Dalam hitungan detik.</p>
+        </div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-dot dot-green">🎣</div>
+        <div class="timeline-content">
+          <h4>Serangan berhasil — tanpa jejak</h4>
+          <p>Kamu bahkan mungkin tidak sadar sampai akunmu disalahgunakan. Inilah kenapa quishing sangat berbahaya.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="section">
+    <div class="section-title">🛡️ Cara Melindungi Diri</div>
+    <div class="tips-grid">
+      <div class="tip-item">
+        <div class="tip-icon">🔗</div>
+        <div>
+          <h4>Periksa URL sebelum login</h4>
+          <p>Setelah scan QR, lihat address bar browser. Pastikan domain benar dan ada ikon gembok 🔒. Jangan langsung isi form!</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🤔</div>
+        <div>
+          <h4>Curigai QR code di tempat umum</h4>
+          <p>Stiker QR di tempat umum sangat mudah diganti. Lebih aman ketik URL langsung di browser daripada scan QR yang tidak dikenal.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">🔐</div>
+        <div>
+          <h4>Aktifkan autentikasi dua faktor (2FA)</h4>
+          <p>Meski password bocor, 2FA jadi lapisan perlindungan ekstra yang menyulitkan penyerang masuk ke akunmu.</p>
+        </div>
+      </div>
+      <div class="tip-item">
+        <div class="tip-icon">📢</div>
+        <div>
+          <h4>Laporkan QR code mencurigakan</h4>
+          <p>Jika menemukan QR code yang tampak aneh di lingkungan kantor, segera laporkan ke tim IT. Jangan scan dulu!</p>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="cta-card">
+    <h3>💬 Sudah Paham Bahayanya?</h3>
+    <p>Bagikan simulasi ini ke rekan kerja dan keluargamu agar mereka juga terlindungi dari quishing.</p>
+    <button class="btn-share" onclick="shareThis()">🔗 Bagikan Simulasi Ini</button>
+  </div>
+
+  <div class="badge-safe">
+    <span class="icon">✅</span>
+    <span><strong>Simulasi Aman:</strong> Tidak ada data yang dikumpulkan atau disimpan. Halaman ini dibuat murni untuk tujuan edukasi keamanan siber.</span>
+  </div>
+
+  <div class="bottom-tag">
+    Dibuat untuk Sosialisasi Keamanan Siber · Demo Quishing Edukasi<br/>
+    ⚠️ Dilarang digunakan untuk tujuan kejahatan
+  </div>
+
+  <script>
+    async function shareThis() {
+      if (navigator.share) {
+        try {
+          await navigator.share({
+            title: '⚠️ Tes: Apakah kamu bisa tertipu Quishing?',
+            text: 'Scan QR ini dan lihat apa yang terjadi! (simulasi edukasi keamanan siber)',
+            url: window.location.origin
+          });
+        } catch(e) {}
+      } else {
+        navigator.clipboard.writeText(window.location.origin);
+        alert('Link disalin! Bagikan ke rekan-rekanmu 🔗');
+      }
+    }
+  </script>
+
+</body>
+</html>
